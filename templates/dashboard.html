@@ -1,16 +1,12 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard - Análisis Financiero</title>
-    <!-- Enlazamos el CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/Style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Análisis Financiero{% endblock %}
+
+{% block content %}
+
     <h1>Dashboard Principal</h1>
     
     <h2>Nuevo Análisis</h2>
-    <!-- Enlaces para ingresar datos -->
     <div style="margin-bottom: 15px;">
         <a href="{{ url_for('ingresar_datos_form') }}" class="btn">Ingresar Balance General</a>
         <a href="{{ url_for('ingresar_resultados_form') }}" class="btn" style="margin-left: 10px;">Ingresar Estado de Resultados</a>
@@ -20,7 +16,6 @@
     
     <h2>Historial de Análisis Guardados</h2>
     
-    <!-- 1. Comprobamos si la variable 'analisis' (del app.py) tiene datos -->
     {% if analisis %}
         <table>
             <thead>
@@ -31,38 +26,28 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- 
-                  2. ¡COMIENZA EL BUCLE! 
-                  Aquí creamos la variable 'item' para cada fila en 'analisis'.
-                -->
                 {% for item in analisis %}
                 <tr>
-                    <!-- 3. 'item' SÍ existe aquí. Usamos sus propiedades -->
                     <td>{{ item.Nombre_Empresa }} (ID: {{ item.ID_Empresa }})</td>
                     <td>{{ item.Periodo }}</td>
                     <td>
-                        <!-- 
-                          4. 'item' SÍ existe aquí también. (Esta es tu línea 19)
-                          Pasamos item.ID_Empresa y item.Periodo al 'url_for'
-                        -->
                         <a href="{{ url_for('analizar_periodo', empresa_id=item.ID_Empresa, periodo=item.Periodo) }}" class="btn btn-ver">
                             Ver Análisis
                         </a>
                     </td>
                 </tr>
-                <!-- 5. FIN DEL BUCLE. 'item' deja de existir aquí. -->
                 {% endfor %}
             </tbody>
         </table>
     {% else %}
-        <!-- Esto se muestra si 'analisis' está vacío -->
         <p>No hay análisis guardados.</p>
     {% endif %}
 
     <hr>
+    
     <h2>Gestión de Empresas</h2>
     
-    <form action="{{ url_for('crear_empresa') }}" method="POST" style="background: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); margin-bottom: 20px;">
+    <form action="{{ url_for('crear_empresa') }}" method="POST" style="margin-bottom: 20px;">
         <fieldset>
             <legend><strong>Crear Nueva Empresa</strong></legend>
             <div class="form-seccion-maestra">
@@ -89,5 +74,5 @@
             <li><strong>{{ emp.Nombre_Empresa }}</strong> (ID: {{ emp.ID_Empresa }}) - {{ emp.Industria or 'Sin industria especificada' }}</li>
         {% endfor %}
     </ul>
-</body>
-</html>
+
+{% endblock %}

@@ -245,3 +245,151 @@ a.btn-borrar:hover {
     margin-top: 20px;
     margin-bottom: 15px;
 }
+
+/* ... (todo tu CSS existente va aquí arriba) ... */
+
+/* === PÁGINA DE RESULTADOS (resultados.html) === */
+.resultados-lista ul {
+    list-style-type: none;
+    padding: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 20px;
+}
+/* ... (más de tu CSS existente) ... */
+.analisis-section h3 {
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+ /* <-- PUEDE QUE TENGAS UN '}' EXTRA AQUÍ, BÓRRALO SI ES ASÍ */
+
+
+/* ----- INICIO DE NUEVOS ESTILOS ----- */
+
+/* === ESTILOS PARA EL NUEVO MENÚ DE NAVEGACIÓN (base.html) === */
+.navbar {
+    width: 100%;
+    background-color: #0056b3; /* Azul corporativo */
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin: -20px -20px 20px -20px; /* Cubrir el padding del body */
+}
+
+.navbar-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-brand {
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-decoration: none;
+}
+.navbar-brand:hover {
+    color: #e9ecef;
+    text-decoration: none;
+}
+
+.navbar-nav {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    margin-left: 20px;
+}
+
+.nav-link {
+    color: #f8f9fa;
+    text-decoration: none;
+    font-size: 1.1em;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.nav-link:hover {
+    background-color: #004a9a;
+    color: white;
+    text-decoration: none;
+}
+
+/* Contenedor principal de la página, para que no esté pegado al menú */
+.page-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Quitar la sombra de los formularios ahora que están dentro del page-container */
+form {
+    box-shadow: none;
+}
+
+/* === ESTILOS PARA PESTAÑAS (Tabs en resultados.html) === */
+.tab-container {
+    width: 100%;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: #fff;
+    overflow: hidden; /* Para contener los bordes */
+    margin-top: 30px;
+}
+
+.tab-nav {
+    display: flex;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.tab-link {
+    padding: 15px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    color: #007bff;
+    transition: background-color 0.2s;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-link:hover {
+    background-color: #e9ecef;
+}
+
+.tab-link.active {
+    font-weight: 600;
+    color: #0056b3;
+    border-bottom: 3px solid #0056b3;
+}
+
+.tab-content {
+    padding: 20px;
+    display: none; /* Oculto por defecto, JS lo muestra */
+    animation: fadeIn 0.5s; /* Efecto de aparición */
+}
+
+/* Re-estilo de .analisis-section para que funcione DENTRO de las pestañas */
+.tab-content .analisis-section {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Animación simple de Fade In */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

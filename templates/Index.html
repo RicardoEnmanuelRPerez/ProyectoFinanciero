@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Ingreso de Datos - Balance General</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/Style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Ingreso - Balance General{% endblock %}
+
+{% block content %}
     <h1>Ingreso de Datos Financieros - Balance General</h1>
     
     <form action="{{ url_for('guardar_datos') }}" method="POST">
@@ -60,5 +57,4 @@
         <br>
         <button type="submit">Guardar y Analizar</button>
     </form>
-</body>
-</html>
+{% endblock %}

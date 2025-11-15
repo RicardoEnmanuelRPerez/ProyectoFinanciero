@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Ingreso de Datos - Estado de Resultados</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/Style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Ingreso - Estado de Resultados{% endblock %}
+
+{% block content %}
     <h1>Ingreso de Datos Financieros - Estado de Resultados</h1>
     
     <form action="{{ url_for('guardar_resultados') }}" method="POST">
@@ -61,6 +58,4 @@
         <button type="submit">Guardar y Analizar</button>
         <a href="{{ url_for('dashboard') }}" class="btn" style="margin-left: 10px; display: inline-block;">Cancelar</a>
     </form>
-</body>
-</html>
-
+{% endblock %}

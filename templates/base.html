@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Análisis Financiero{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{{ url_for('dashboard') }}" class="navbar-brand">Análisis Financiero MIPYMES</a>
+            
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard (Inicio)</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('ingresar_datos_form') }}" class="nav-link">Ingresar Balance</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('ingresar_resultados_form') }}" class="nav-link">Ingresar E. de Resultados</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <div class="page-container">
+        {% block content %}
+        {% endblock %}
+    </div>
+    </body>
+</html>
