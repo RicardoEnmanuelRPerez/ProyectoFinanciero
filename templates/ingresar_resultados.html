@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ingreso de Datos - Estado de Resultados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Style.css') }}">
+</head>
+<body>
+    <h1>Ingreso de Datos Financieros - Estado de Resultados</h1>
+    
+    <form action="{{ url_for('guardar_resultados') }}" method="POST">
+        
+        <fieldset>
+            <legend><strong>Datos Maestros</strong></legend>
+            <div class="form-seccion-maestra">
+                <div>
+                    <label for="empresa_id">Empresa:</label>
+                    <select id="empresa_id" name="empresa_id" required>
+                        {% for empresa in empresas %}
+                            <option value="{{ empresa.ID_Empresa }}">{{ empresa.Nombre_Empresa }} ({{ empresa.ID_Empresa }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="periodo">Periodo (Año):</label>
+                    <input type="number" id="periodo" name="periodo" min="2000" max="2050" placeholder="Ej: 2023" required>
+                </div>
+            </div>
+        </fieldset>
+        
+        <fieldset>
+            <legend><strong>Cuentas del Estado de Resultados</strong></legend>
+            
+            {% set seccion_actual = '' %}
+            {% set subseccion_actual = '' %}
+            
+            {% for cuenta, detalle, superior in cuentas_agrupadas %}
+                
+                {% if superior.Nombre_ClasifSup != seccion_actual %}
+                    {% set seccion_actual = superior.Nombre_ClasifSup %}
+                    <h2>{{ seccion_actual }}</h2>
+                {% endif %}
+                
+                {% if detalle.Nombre_ClasifDet != subseccion_actual %}
+                    {% set subseccion_actual = detalle.Nombre_ClasifDet %}
+                    <h3>{{ subseccion_actual }}</h3>
+                {% endif %}
+                
+                <div class="cuenta-linea">
+                    <label for="cuenta_{{ cuenta.ID_Cuenta }}">
+                        {{ cuenta.Nombre_Cuenta }}
+                    </label>
+                    <input type="number" id="cuenta_{{ cuenta.ID_Cuenta }}" name="cuenta_{{ cuenta.ID_Cuenta }}" step="0.01" placeholder="0.00">
+                </div>
+                
+            {% endfor %}
+            
+        </fieldset>
+        
+        <br>
+        <button type="submit">Guardar y Analizar</button>
+        <a href="{{ url_for('dashboard') }}" class="btn" style="margin-left: 10px; display: inline-block;">Cancelar</a>
+    </form>
+</body>
+</html>
+

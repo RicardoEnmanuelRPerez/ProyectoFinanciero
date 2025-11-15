@@ -1,0 +1,247 @@
+/* === ESTILOS GLOBALES === */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #343a40;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    color: #0056b3; /* Un azul oscuro corporativo */
+    border-bottom: 2px solid #dee2e6;
+    padding-bottom: 5px;
+}
+
+h1 {
+    font-size: 2.2em;
+}
+
+h2 {
+    font-size: 1.8em;
+    margin-top: 30px;
+}
+
+h3 {
+    font-size: 1.4em;
+    background-color: #e9ecef;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-left: 0;
+    margin-top: 25px;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #dee2e6;
+    margin: 30px 0;
+}
+
+/* === ESTILOS PARA TABLAS (Dashboard y Historial) === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden; /* Para que el radius afecte a thead */
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+thead {
+    background-color: #0056b3;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8f9fa; /* Gris muy claro para filas pares */
+}
+
+tbody tr:hover {
+    background-color: #e9ecef; /* Resaltado al pasar el mouse */
+}
+
+/* === ESTILOS PARA FORMULARIOS (index.html) === */
+form {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+legend {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #0056b3;
+    padding: 0 10px;
+}
+
+label,
+select,
+input[type="number"] {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+label {
+    width: 300px;
+    font-weight: 600;
+}
+
+input[type="number"],
+select {
+    width: 200px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+/* Contenedor para cada línea del formulario de cuentas */
+.cuenta-linea {
+    margin-left: 40px;
+    margin-bottom: 12px;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.cuenta-linea:hover {
+    background-color: #f8f9fa;
+}
+
+/* Sección maestra del formulario */
+.form-seccion-maestra div {
+    margin-bottom: 15px;
+}
+.form-seccion-maestra label {
+    width: 150px;
+}
+
+/* === BOTONES === */
+button[type="submit"],
+a.btn {
+    background-color: #28a745; /* Verde para acción principal */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover,
+a.btn:hover {
+    background-color: #218838;
+    color: white;
+    text-decoration: none;
+}
+
+/* Botón para "Ver Análisis" */
+a.btn-ver {
+    background-color: #007bff;
+    padding: 8px 12px;
+    font-size: 0.9em;
+    color: white;
+    border-radius: 4px;
+}
+a.btn-ver:hover {
+    background-color: #0056b3;
+}
+
+/* Botón para "Borrar" (si lo implementamos) */
+a.btn-borrar {
+    background-color: #dc3545;
+    padding: 8px 12px;
+    font-size: 0.9em;
+    color: white;
+    border-radius: 4px;
+}
+a.btn-borrar:hover {
+    background-color: #c82333;
+}
+
+/* === PÁGINA DE RESULTADOS (resultados.html) === */
+.resultados-lista ul {
+    list-style-type: none;
+    padding: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.resultados-lista li {
+    font-size: 1.2em;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.resultados-lista li:last-child {
+    border-bottom: none;
+}
+
+.resultados-lista strong {
+    color: #343a40;
+    min-width: 300px;
+    display: inline-block;
+}
+
+/* Contenedor del gráfico */
+.chart-container {
+    width: 75%;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Secciones de análisis */
+.analisis-section {
+    margin-bottom: 40px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.analisis-section h2 {
+    margin-top: 0;
+    color: #0056b3;
+    border-bottom: 2px solid #dee2e6;
+    padding-bottom: 10px;
+}
+
+.analisis-section h3 {
+    margin-top: 20px;
+    margin-bottom: 15px;
+}

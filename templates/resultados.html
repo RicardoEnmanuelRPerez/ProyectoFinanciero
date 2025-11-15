@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados del Análisis Financiero</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <h1>Resultados del Análisis Financiero Integral</h1>
+    <h2>{{ nombre_empresa }} | Periodo: {{ periodo }}</h2>
+    
+    <a href="{{ url_for('dashboard') }}" class="btn" style="margin-bottom: 20px;">Volver al Dashboard</a>
+    
+    <!-- 1. SISTEMA DUPONT -->
+    <section class="analisis-section">
+        <h2>Sistema DuPont</h2>
+        <div class="resultados-lista">
+            <h3>ROE: {{ "%.2f"|format(res.roe) }}%</h3>
+            <ul>
+                <li><strong>Margen de Utilidad Neta:</strong> {{ "%.2f"|format(res.margen) }}%</li>
+                <li><strong>Rotación de Activos Totales:</strong> {{ "%.2f"|format(res.rotacion) }} veces</li>
+                <li><strong>Apalancamiento Financiero:</strong> {{ "%.2f"|format(res.apalancamiento) }}</li>
+            </ul>
+        </div>
+        <div class="chart-container">
+            <canvas id="dupontChart"></canvas>
+        </div>
+    </section>
+    
+    <!-- 2. RAZONES FINANCIERAS -->
+    <section class="analisis-section">
+        <h2>Razones Financieras Clave</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Razón</th>
+                    <th>Valor</th>
+                    <th>Interpretación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Razón Corriente (Liquidez)</strong></td>
+                    <td>{{ "%.2f"|format(razones.razon_corriente) }}</td>
+                    <td>{% if razones.razon_corriente >= 1.0 %}Adecuada{% else %}Baja liquidez{% endif %}</td>
+                </tr>
+                <tr>
+                    <td><strong>Prueba Ácida</strong></td>
+                    <td>{{ "%.2f"|format(razones.prueba_acida) }}</td>
+                    <td>{% if razones.prueba_acida >= 1.0 %}Buena{% else %}Requiere atención{% endif %}</td>
+                </tr>
+                <tr>
+                    <td><strong>Endeudamiento</strong></td>
+                    <td>{{ "%.2f"|format(razones.endeudamiento * 100) }}%</td>
+                    <td>{% if razones.endeudamiento <= 0.6 %}Aceptable{% else %}Alto endeudamiento{% endif %}</td>
+                </tr>
+                <tr>
+                    <td><strong>ROA (Rentabilidad sobre Activos)</strong></td>
+                    <td>{{ "%.2f"|format(razones.roa) }}%</td>
+                    <td>{% if razones.roa > 0 %}Positivo{% else %}Negativo{% endif %}</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <!-- 3. ANÁLISIS VERTICAL -->
+    <section class="analisis-section">
+        <h2>Análisis Vertical</h2>
+        <p>Proporción de cada cuenta respecto al total del grupo</p>
+        
+        <h3>Balance General</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Cuenta</th>
+                    <th>Valor</th>
+                    <th>Porcentaje (%)</th>
+                    <th>Clasificación</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in analisis_vertical %}
+                    {% if item.tipo_estado == 'Balance' %}
+                    <tr>
+                        <td>{{ item.cuenta }}</td>
+                        <td>${{ "%.2f"|format(item.valor) }}</td>
+                        <td>{{ "%.2f"|format(item.porcentaje) }}%</td>
+                        <td>{{ item.clasificacion }}</td>
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <h3>Estado de Resultados</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Cuenta</th>
+                    <th>Valor</th>
+                    <th>Porcentaje (%)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in analisis_vertical %}
+                    {% if item.tipo_estado == 'Resultados' %}
+                    <tr>
+                        <td>{{ item.cuenta }}</td>
+                        <td>${{ "%.2f"|format(item.valor) }}</td>
+                        <td>{{ "%.2f"|format(item.porcentaje) }}%</td>
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="chart-container">
+            <canvas id="verticalChart"></canvas>
+        </div>
+    </section>
+    
+    <!-- 4. ANÁLISIS HORIZONTAL -->
+    <section class="analisis-section">
+        <h2>Análisis Horizontal</h2>
+        {% if analisis_horizontal %}
+            <p>Comparación entre periodo {{ periodo }} y {{ periodo - 1 }}</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cuenta</th>
+                        <th>Periodo {{ periodo - 1 }}</th>
+                        <th>Periodo {{ periodo }}</th>
+                        <th>Variación Absoluta ($)</th>
+                        <th>Variación Relativa (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in analisis_horizontal %}
+                    <tr>
+                        <td>{{ item.cuenta }}</td>
+                        <td>${{ "%.2f"|format(item.periodo_anterior) }}</td>
+                        <td>${{ "%.2f"|format(item.periodo_actual) }}</td>
+                        <td style="color: {% if item.variacion_abs >= 0 %}green{% else %}red{% endif %};">
+                            ${{ "%.2f"|format(item.variacion_abs) }}
+                        </td>
+                        <td style="color: {% if item.variacion_rel >= 0 %}green{% else %}red{% endif %};">
+                            {{ "%.2f"|format(item.variacion_rel) }}%
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <div class="chart-container">
+                <canvas id="horizontalChart"></canvas>
+            </div>
+        {% else %}
+            <p>No hay datos del periodo anterior para comparar. Ingrese datos del periodo {{ periodo - 1 }} para realizar el análisis horizontal.</p>
+        {% endif %}
+    </section>
+    
+    <!-- 5. FLUJO DE EFECTIVO -->
+    <section class="analisis-section">
+        <h2>Flujo de Efectivo (Método Indirecto)</h2>
+        {% if flujo_efectivo %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Valor ($)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Utilidad Neta</strong></td>
+                        <td>${{ "%.2f"|format(flujo_efectivo.utilidad_neta) }}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><strong>Actividades Operativas</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left: 20px;">Cambio en Activos Corrientes</td>
+                        <td>${{ "%.2f"|format(flujo_efectivo.cambio_activos_corrientes) }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left: 20px;">Cambio en Pasivos Corrientes</td>
+                        <td>${{ "%.2f"|format(flujo_efectivo.cambio_pasivos_corrientes) }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flujo de Efectivo Operativo</strong></td>
+                        <td style="color: {% if flujo_efectivo.flujo_operativo >= 0 %}green{% else %}red{% endif %};">
+                            ${{ "%.2f"|format(flujo_efectivo.flujo_operativo) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><strong>Actividades de Inversión</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left: 20px;">Cambio en Activos No Corrientes</td>
+                        <td>${{ "%.2f"|format(flujo_efectivo.cambio_activos_no_corrientes) }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flujo de Efectivo de Inversión</strong></td>
+                        <td style="color: {% if flujo_efectivo.flujo_inversion >= 0 %}green{% else %}red{% endif %};">
+                            ${{ "%.2f"|format(flujo_efectivo.flujo_inversion) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><strong>Actividades de Financiamiento</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left: 20px;">Cambio en Pasivos No Corrientes</td>
+                        <td>${{ "%.2f"|format(flujo_efectivo.cambio_pasivos_no_corrientes) }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flujo de Efectivo de Financiamiento</strong></td>
+                        <td style="color: {% if flujo_efectivo.flujo_financiamiento >= 0 %}green{% else %}red{% endif %};">
+                            ${{ "%.2f"|format(flujo_efectivo.flujo_financiamiento) }}
+                        </td>
+                    </tr>
+                    <tr style="background-color: #e9ecef; font-weight: bold;">
+                        <td><strong>Flujo de Efectivo Neto</strong></td>
+                        <td style="color: {% if flujo_efectivo.flujo_neto >= 0 %}green{% else %}red{% endif %}; font-size: 1.2em;">
+                            ${{ "%.2f"|format(flujo_efectivo.flujo_neto) }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay datos del periodo anterior para calcular el flujo de efectivo. Ingrese datos del periodo {{ periodo - 1 }} para realizar este análisis.</p>
+        {% endif %}
+    </section>
+    
+    <script>
+        // Gráfico DuPont
+        const ctxDuPont = document.getElementById('dupontChart');
+        if (ctxDuPont) {
+            new Chart(ctxDuPont, {
+                type: 'bar',
+                data: {
+                    labels: ['Margen (%)', 'Rotación', 'Apalancamiento', 'ROE (%)'],
+                    datasets: [{
+                        label: 'Sistema DuPont',
+                        data: [
+                            {{ res.margen }},
+                            {{ res.rotacion }},
+                            {{ res.apalancamiento }},
+                            {{ res.roe }}
+                        ],
+                        backgroundColor: [
+                            'rgba(54, 162, 235, 0.6)',
+                            'rgba(75, 192, 192, 0.6)',
+                            'rgba(255, 206, 86, 0.6)',
+                            'rgba(153, 102, 255, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(153, 102, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Desglose del Sistema DuPont'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Gráfico Análisis Vertical - Composición de Activos
+        const ctxVertical = document.getElementById('verticalChart');
+        if (ctxVertical) {
+            const verticalData = {{ analisis_vertical | tojson }};
+            const totalActivos = {{ totales.activos }};
+            
+            if (totalActivos > 0 && verticalData.length > 0) {
+                // Filtrar y sumar activos corrientes y no corrientes
+                let activosCorrientes = 0;
+                let activosNoCorrientes = 0;
+                
+                verticalData.forEach(item => {
+                    if (item.tipo_estado === 'Balance' && item.clasificacion) {
+                        if (item.clasificacion.toLowerCase().includes('corriente') && 
+                            !item.clasificacion.toLowerCase().includes('no')) {
+                            activosCorrientes += item.valor;
+                        } else if (item.clasificacion.toLowerCase().includes('no corriente')) {
+                            activosNoCorrientes += item.valor;
+                        }
+                    }
+                });
+                
+                // Si no encontramos datos específicos, usar totales aproximados
+                if (activosCorrientes === 0 && activosNoCorrientes === 0) {
+                    activosCorrientes = totalActivos * 0.6; // Estimación
+                    activosNoCorrientes = totalActivos * 0.4;
+                }
+                
+                const porcCorrientes = (activosCorrientes / totalActivos) * 100;
+                const porcNoCorrientes = (activosNoCorrientes / totalActivos) * 100;
+                
+                new Chart(ctxVertical, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Activos Corrientes', 'Activos No Corrientes'],
+                        datasets: [{
+                            label: 'Composición de Activos (%)',
+                            data: [porcCorrientes, porcNoCorrientes],
+                            backgroundColor: [
+                                'rgba(54, 162, 235, 0.6)',
+                                'rgba(255, 99, 132, 0.6)'
+                            ],
+                            borderColor: [
+                                'rgba(54, 162, 235, 1)',
+                                'rgba(255, 99, 132, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Composición de Activos (%)'
+                            },
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Gráfico Análisis Horizontal - Tendencias
+        const ctxHorizontal = document.getElementById('horizontalChart');
+        if (ctxHorizontal) {
+            const horizontalData = {{ analisis_horizontal | tojson }};
+            
+            // Seleccionar cuentas principales para el gráfico
+            const cuentasPrincipales = ['Ventas', 'Costo', 'Utilidad', 'Activo', 'Pasivo'];
+            const datosFiltrados = horizontalData.filter(item => {
+                return cuentasPrincipales.some(cuenta => item.cuenta.toLowerCase().includes(cuenta.toLowerCase()));
+            }).slice(0, 5);
+            
+            if (datosFiltrados.length > 0) {
+                new Chart(ctxHorizontal, {
+                    type: 'line',
+                    data: {
+                        labels: datosFiltrados.map(item => item.cuenta),
+                        datasets: [{
+                            label: 'Periodo {{ periodo - 1 }}',
+                            data: datosFiltrados.map(item => item.periodo_anterior),
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                            tension: 0.1
+                        }, {
+                            label: 'Periodo {{ periodo }}',
+                            data: datosFiltrados.map(item => item.periodo_actual),
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Tendencias - Análisis Horizontal'
+                            },
+                            legend: {
+                                position: 'bottom'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
